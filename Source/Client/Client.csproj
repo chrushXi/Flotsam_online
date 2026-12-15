@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework><LangVersion>latest</LangVersion>
+    <DefineConstants Condition="'$(SeaTest)'=='true'">$(DefineConstants);SEA_TEST</DefineConstants>
+    <AssemblyName>FlotsamCoop</AssemblyName><Version>0.4.4</Version>
+    <DebugType Condition="'$(Configuration)'=='Release' and '$(SeaTest)'!='true'">none</DebugType>
+    <GameDir Condition="'$(GameDir)'==''">$(MSBuildThisFileDirectory)..\..\..</GameDir>
+    <Managed>$(GameDir)\Flotsam_Data\Managed</Managed>
+    <Core>$(MSBuildThisFileDirectory)..\..\Client\BepInEx\core</Core>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Shared/*.cs" />
+    <EmbeddedResource Include="Chart/*.png" LogicalName="Chart.%(Filename)%(Extension)" />
+    <Reference Include="$(Core)\BepInEx.dll;$(Core)\0Harmony.dll" Private="false" />
+    <Reference Include="$(Managed)\Assembly-CSharp.dll;$(Managed)\Newtonsoft.Json.dll;$(Managed)\UnityEngine.dll;$(Managed)\UnityEngine.*Module.dll;$(Managed)\UnityEngine.UI.dll;$(Managed)\Unity.TextMeshPro.dll" Private="false" />
+  </ItemGroup>
+</Project>

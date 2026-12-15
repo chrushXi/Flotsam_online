@@ -1,0 +1,22 @@
+[Unit]
+Description=Flotsam Shared Sea (%i)
+After=network.target
+[Service]
+Type=simple
+User=flotsam
+Group=flotsam
+WorkingDirectory=/opt/flotsam
+ExecStart=/opt/flotsam/FlotsamServer --data /var/lib/flotsam/%i --listen 0.0.0.0 --port 8080
+Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=/var/lib/flotsam/bundle
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/flotsam
+[Install]
+WantedBy=multi-user.target
